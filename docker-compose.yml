@@ -1,0 +1,26 @@
+# Author: Alexey Komarov <komserver@yandex.ru>
+# Version: 1.0.0
+# Description: Web server for the development environment
+# Date: 2026-05-16
+
+services:
+  nginx:
+    image: nginx:1.29.4-alpine
+    restart: always
+    container_name: web_nginx
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./conf.d:/etc/nginx/conf.d
+      - ./ssl:/etc/nginx/ssl
+      - ./logs:/var/log/nginx
+      - /var/docker/html:/var/www/html
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - default_web
+
+networks:
+  default_web:
+    name: default_web
+    external: true
